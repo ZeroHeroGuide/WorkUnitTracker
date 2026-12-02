@@ -115,7 +115,8 @@ input.bad{border-color:var(--pink-deep);background:#fff5fa}
 .btn-ghost:hover{color:var(--ink)}
 .btn-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 
-.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pend-month{flex-basis:100%;font-size:12px;font-weight:800;color:var(--pink-deep);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
 .chip{appearance:none;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:99px;transition:border-color .15s,background .15s}
 .chip:hover{border-color:var(--pink)}
 .chip.sel{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-deep)}
@@ -448,6 +449,86 @@ details.acc[open] summary::after{content:"\2212"}
 @keyframes nudge{0%,100%{box-shadow:0 10px 22px -10px rgba(236,0,140,.5),0 0 0 0 rgba(236,0,140,.3)}50%{box-shadow:0 10px 22px -10px rgba(236,0,140,.5),0 0 0 7px rgba(236,0,140,0)}}
 .celebrate{animation:nudge 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.celebrate{animation:none}}
+
+/* ---------- merged sales features ---------- */
+.cb-pay{display:block;font-style:normal;font-family:var(--body);font-size:11px;font-weight:800;color:var(--green-ink);text-align:right}
+.qsent-btn{background:var(--bg);border-style:dashed}
+.qsent-btn .cb-v{color:var(--muted)}
+.goal-hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:620px){.goal-hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.gring{position:relative;width:190px;height:190px}
+.gring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gring .bg{fill:none;stroke:var(--line);stroke-width:15}
+.gring .fg{fill:none;stroke:url(#gGrad);stroke-width:15;stroke-linecap:round;transition:stroke-dasharray .6s cubic-bezier(.3,1.3,.5,1)}
+.gring.done .fg{stroke:var(--green)}
+.gring-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.gring-t b{font-family:var(--display);font-weight:800;font-size:38px;line-height:1;color:var(--pink-deep);font-variant-numeric:tabular-nums}
+.gring.done .gring-t b{color:var(--green-ink)}
+.gring-t span{font-size:13px;color:var(--muted);font-weight:700;margin-top:4px}
+.goal-side{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}
+.goal-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media (max-width:620px){.goal-row{justify-content:center}}
+.goal-amt{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);overflow:hidden}
+.goal-amt button{appearance:none;border:0;background:transparent;width:40px;height:40px;cursor:pointer;font-family:var(--display);font-weight:800;font-size:18px;color:var(--pink)}
+.goal-amt button:hover{background:var(--pink-soft)}
+.goal-amt input{width:84px;text-align:center;border:0;background:transparent;font-family:var(--display);font-weight:800;font-size:18px;color:var(--ink);padding:0}
+.goal-amt input:focus{outline:none;box-shadow:none}
+.mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.ms{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;text-align:left;min-width:0}
+.ms .l{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ms .v{font-family:var(--display);font-weight:800;font-size:22px;color:var(--ink);line-height:1.15}
+.ms .v small{font-family:var(--body);font-size:13px;color:var(--muted);font-weight:700}
+.ms.good .v{color:var(--green-ink)}
+.ms .bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.ms .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--orange));border-radius:99px}
+.ms.good .bar i{background:var(--green)}
+.goal-msg{font-size:14.5px;color:var(--muted);line-height:1.5}
+.goal-msg b{color:var(--ink)}
+.q-list{display:flex;flex-direction:column;gap:8px}
+.q-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.q-row.old{border-color:#f6d39f;background:var(--orange-soft)}
+.q-ids{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--display);font-weight:700;font-size:14.5px}
+.q-ids button{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--ink);cursor:copy;letter-spacing:.03em}
+.q-ids button:hover{color:var(--pink-deep);text-decoration:underline}
+.q-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.q-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.q-act .btn{min-height:36px;padding:7px 12px;font-size:13px}
+.btn-yes{background:var(--green);color:#fff}
+.btn-yes:hover{background:var(--green-ink)}
+.q-status{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.q-status.signed{background:var(--green-soft);color:var(--green-ink)}
+.q-status.no{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+@media (max-width:520px){.q-row{grid-template-columns:1fr}.q-act{justify-content:flex-start}}
+.fc-head{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.35}
+.fc-head small{display:block;font-family:var(--body);font-weight:600;font-size:14px;color:var(--muted);margin-top:2px}
+.fc-verdict{background:linear-gradient(135deg,var(--pink-soft),var(--orange-soft));border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.55}
+.fc-verdict b{font-family:var(--display)}
+.vs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:720px){.vs-grid{grid-template-columns:1fr}}
+.vs{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;background:#fff;position:relative}
+.vs.win{border-color:var(--green);background:var(--green-soft)}
+.vs .h{font-family:var(--display);font-weight:800;font-size:15px}
+.vs .v{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1;color:var(--pink-deep)}
+.vs.win .v{color:var(--green-ink)}
+.vs .v small{font-family:var(--body);font-size:13px;color:var(--muted);font-weight:700}
+.vs .s{font-size:13px;color:var(--muted)}
+.vs .s b{color:var(--ink)}
+.vs .crown{position:absolute;top:-11px;right:12px;background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
+.ai-out{white-space:pre-wrap;font-size:15px;line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.ai-out:empty{display:none}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ai-row input{flex:1;min-width:180px}
+.s-week{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:96px}
+.wk{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.wk i{display:block;width:100%;max-width:30px;border-radius:6px 6px 3px 3px;background:#f5b8d9;min-height:3px}
+.wk i.hit{background:var(--green)}
+.wk.today i{outline:2px solid var(--pink);outline-offset:1px}
+.wk span{font-size:10.5px;color:var(--muted);font-weight:700}
+.wk em{font-style:normal;font-size:10px;font-weight:800;color:var(--ink)}
+.set-grid{display:grid;grid-template-columns:1fr 110px;gap:8px 10px;align-items:center;font-size:13.5px}
+.set-grid input{padding:8px 10px}
+.id-inp{text-transform:uppercase;letter-spacing:.06em;font-family:var(--display)!important}
+#quotePanel{z-index:60}
 </style>
 </head>
 <body>
@@ -459,6 +540,7 @@ details.acc[open] summary::after{content:"\2212"}
       <nav class="tabs" id="tabs" role="tablist" aria-label="Pages">
         <button type="button" class="tab" role="tab" aria-selected="false" data-view="home"><span class="tab-ic">🗓️ </span>Home</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-view="hour"><span class="tab-ic">🎮 </span>Hour by hour</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-view="sales"><span class="tab-ic">💰 </span>Sales</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-view="stats"><span class="tab-ic">📈 </span>Stats</button>
       </nav>
       <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙️</button>
@@ -471,7 +553,7 @@ details.acc[open] summary::after{content:"\2212"}
         <h2 class="card-title"><span class="em">🗓️</span> Add yesterday's work units</h2>
       </div>
       <div id="pendingWrap" style="display:none">
-        <label>Pending days (click to fill)</label>
+        <label>Working days still to fill (click one — it disappears once logged)</label>
         <div class="chip-row" id="pendingChips"></div>
       </div>
       <div class="row">
@@ -483,7 +565,7 @@ details.acc[open] summary::after{content:"\2212"}
             <input type="date" id="qaDate" class="date-native" tabindex="-1" aria-hidden="true">
           </div>
           <span class="hint" id="qaDateNote" style="margin-top:6px"></span>
-          <span class="error-msg" id="qaDateErr">Pick Monday–Saturday, not in the future.</span>
+          <span class="error-msg" id="qaDateErr">Pick a working day (Monday–Saturday).</span>
         </div>
       </div>
       <div class="field">
@@ -572,6 +654,32 @@ details.acc[open] summary::after{content:"\2212"}
     </div>
 
     <div id="hourView" class="view" hidden>
+    <!-- DAILY $ GOAL -->
+    <div class="card enter" id="moneyCard">
+      <div class="goal-hero">
+        <div class="gring" id="gRing">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec008c"/><stop offset="1" stop-color="#fbae47"/></linearGradient></defs>
+            <circle class="bg" cx="100" cy="100" r="84"/>
+            <circle class="fg" id="gArc" cx="100" cy="100" r="84" stroke-dasharray="0 528"/>
+          </svg>
+          <div class="gring-t"><b id="gLeft">$250</b><span id="gLeftL">to go today</span></div>
+        </div>
+        <div class="goal-side">
+          <div class="goal-row">
+            <h2 class="card-title" style="margin:0">💰 Today's commission goal</h2>
+            <div class="goal-amt">
+              <button type="button" id="gMinus" aria-label="Lower goal">−</button>
+              <input type="number" id="gInput" min="0" step="10" aria-label="Daily commission goal">
+              <button type="button" id="gPlus" aria-label="Raise goal">+</button>
+            </div>
+          </div>
+          <div class="mini-stats" id="gStats"></div>
+          <div class="goal-msg" id="gMsg"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- HOUR BY HOUR (game) -->
     <div class="card enter game-card" id="gameCard">
       <div class="card-head">
@@ -604,6 +712,65 @@ details.acc[open] summary::after{content:"\2212"}
       </details>
     </div>
 
+    </div>
+
+
+    <div id="salesView" class="view" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="em">📨</span> Quotes to check</h2>
+          <div class="seg" id="qTabs">
+            <button type="button" class="active" data-q="pending">Waiting</button>
+            <button type="button" data-q="signed">Signed</button>
+            <button type="button" data-q="no">Didn't sign</button>
+          </div>
+        </div>
+        <p class="hint" style="margin:0">Quotes don't count until the customer signs. Tap <b>✅ Signed up</b> and it adds 1 WU and the quote commission to the current hour.</p>
+        <input type="text" id="qSearch" placeholder="Search NMI, MIRN or name" autocomplete="off">
+        <div class="q-list" id="qList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="em">🔮</span> Forecast: phone, quotes or CS?</h2>
+          <button class="btn btn-primary" id="aiBtn" style="min-height:38px;padding:8px 16px;font-size:14px;display:none">✨ Ask AI</button>
+        </div>
+        <div class="fc-head" id="fcHead"></div>
+        <div class="vs-grid" id="fcVs"></div>
+        <div class="ai-out" id="aiOut" aria-live="polite"></div>
+        <details class="acc">
+          <summary>More detail</summary>
+          <div class="acc-body" style="display:flex;flex-direction:column;gap:14px;padding-top:12px">
+            <div class="fc-verdict" id="fcVerdict"></div>
+            <div class="ai-row" id="aiAskRow" style="display:none">
+              <input type="text" id="aiQ" placeholder="Ask the AI… e.g. plan my afternoon" autocomplete="off">
+              <button class="btn btn-outline" id="aiAsk" style="min-height:42px">Ask</button>
+            </div>
+            <div>
+              <label style="margin-bottom:8px">Commission, last 10 work days</label>
+              <div class="s-week" id="sWeek"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <details class="card-details">
+        <summary><h2 class="card-title" style="margin:0"><span class="em">⚙️</span> Sales settings</h2></summary>
+        <div class="card-details-body">
+          <div class="set-grid">
+            <span>Daily commission goal ($)</span><input type="number" min="0" step="10" data-s="goal">
+            <span>Phone sales target / day</span><input type="number" min="0" step="1" data-s="salesGoal">
+            <span>Minutes per phone sign-up<br><small class="hint">incl. calls that don't close</small></span><input type="number" min="1" step="1" data-s="minsPhone">
+            <span>Minutes per quote</span><input type="number" min="1" step="1" data-s="minsQuote">
+            <span>Minutes per CS call</span><input type="number" min="1" step="1" data-s="minsCs">
+          </div>
+          <label style="margin:6px 0 0">Commission per tap ($)</label>
+          <div class="set-grid" id="payEdit"></div>
+          <label style="margin:6px 0 0">Bring quotes across from the old Sales Tracker</label>
+          <textarea id="stPaste" rows="3" placeholder="In the old Sales Tracker: ⚙️ → Copy backup, then paste here" style="width:100%;font:inherit;font-size:13px;border:1.5px solid var(--line);border-radius:12px;padding:10px"></textarea>
+          <button class="btn btn-outline" id="stImport" type="button">Import quotes</button>
+        </div>
+      </details>
     </div>
 
     <div id="statsView" class="view" hidden>
@@ -695,6 +862,18 @@ details.acc[open] summary::after{content:"\2212"}
   </div>
 </div>
 
+<div class="settings-panel" id="quotePanel" role="dialog" aria-modal="true" aria-label="Quote sent">
+  <div class="settings-box">
+    <h3>📨 Quote sent</h3>
+    <p class="hint" style="margin:0">Add the NMI and/or MIRN so you can check later if the customer signed up. It doesn't count toward your goals until you mark it signed on the 💰 Sales page.</p>
+    <div class="field"><label for="qpNmi">⚡ NMI (power)</label><input type="text" id="qpNmi" class="id-inp" maxlength="11" placeholder="10–11 characters" autocomplete="off"></div>
+    <div class="field"><label for="qpMirn">🔥 MIRN (gas)</label><input type="text" id="qpMirn" class="id-inp" maxlength="11" inputmode="numeric" placeholder="10–11 digits" autocomplete="off"></div>
+    <div class="field"><label for="qpRef">Customer <span class="hint" style="font-family:var(--body);font-weight:600">— optional</span></label><input type="text" id="qpRef" autocomplete="off"></div>
+    <span class="error-msg" id="qpErr"></span>
+    <div class="btn-row"><button class="btn btn-primary" id="qpSave" type="button">Save quote</button><button class="btn btn-ghost" id="qpCancel" type="button">Cancel</button></div>
+  </div>
+</div>
+
 <div class="mascot-wrap" id="mascotWrap">
   <div class="mascot-ghostwrap" id="mascotGhostWrap"><div class="mascot-layer m-cloud mascot-ghost" id="mascotGhost"></div></div>
   <div class="mascot-stage" id="mascotStage">
@@ -721,10 +900,14 @@ var RATES = [
   {id:"short",   label:"Short call",     sub:"under 1 min",    value:0.2, emoji:"📞"},
   {id:"medium",  label:"Call",           sub:"1–4 min",        value:0.9, emoji:"📞"},
   {id:"long",    label:"Call",           sub:"over 4 min",     value:1.1, emoji:"📞"},
+  {id:"cs_short",label:"CS call",        sub:"under 1 min",    value:0.2, emoji:"🎧"},
+  {id:"cs_long", label:"CS call",        sub:"1 min +",        value:1,   emoji:"🎧"},
   {id:"zerohero",label:"ZeroHero sale",  sub:"signed up",      value:2,   emoji:"🔋"},
+  {id:"zhgas",   label:"ZeroHero + gas", sub:"signed up",      value:3,   emoji:"🔋"},
   {id:"quote",   label:"Quote",          sub:"signed up",      value:1,   emoji:"📝"},
   {id:"elec",    label:"Phone sign-up",  sub:"electricity",    value:1,   emoji:"⚡"},
-  {id:"gas",     label:"Phone sign-up",  sub:"gas",            value:1,   emoji:"🔥"}
+  {id:"gas",     label:"Phone sign-up",  sub:"gas",            value:1,   emoji:"🔥"},
+  {id:"dual",    label:"Phone sign-up",  sub:"elec + gas",     value:2,   emoji:"⚡"}
 ];
 
 /* ---------------- date helpers ---------------- */
@@ -872,22 +1055,34 @@ function computeCatchup(stats){
 }
 
 /* ---------------- pending business days ---------------- */
-function pendingDays(){
-  var dates = Object.keys(state.entries);
-  var yesterday = prevBusinessDay(todayLocal());
-  if(!dates.length) return [];
-  var minDate = parseISO(dates.sort()[0]);
-  var list = [];
-  var cur = minDate;
-  var guard = 0;
-  while(cur <= yesterday && guard < 3000){
-    guard++;
-    if(isWeekday(cur)){
-      var iso = isoLocal(cur);
-      if(!state.entries[iso]) list.push(iso);
-    }
-    cur = addDays(cur,1);
+// Every Mon–Fri of a month that hasn't been filled yet, up to the previous
+// business day. Chips disappear as days are logged.
+function pendingForMonth(mk){
+  var last = prevBusinessDay(todayLocal());
+  var cur = new Date(+mk.slice(0,4), +mk.slice(5,7)-1, 1), list = [];
+  while(cur.getMonth() === +mk.slice(5,7)-1 && cur <= last){
+    var iso = isoLocal(cur);
+    if(isWeekday(cur) && !state.entries[iso]) list.push(iso);
+    cur = addDays(cur, 1);
   }
+  return list;
+}
+function pendingMonths(){
+  // The month picked on Home; when that's the current month, last month too
+  // (so on the 1st you can still finish off the previous month).
+  var t = todayLocal(), curMk = monthKeyOf(t);
+  if(currentPeriod.indexOf("m:") === 0 && currentPeriod !== thisMonthPeriod()) return [currentPeriod.slice(2)];
+  if(currentPeriod === "all"){
+    var ks = Object.keys(state.entries).sort(), first = ks.length ? ks[0].slice(0,7) : curMk, out = [];
+    var d = new Date(+first.slice(0,4), +first.slice(5,7)-1, 1);
+    while(monthKeyOf(d) <= curMk){ out.push(monthKeyOf(d)); d = new Date(d.getFullYear(), d.getMonth()+1, 1); }
+    return out;
+  }
+  return [monthKeyOf(new Date(t.getFullYear(), t.getMonth()-1, 1)), curMk];
+}
+function pendingDays(){
+  var list = [];
+  pendingMonths().forEach(function(mk){ list = list.concat(pendingForMonth(mk)); });
   return list;
 }
 
@@ -1004,8 +1199,15 @@ function renderPending(){
   var pending = pendingDays();
   if(!pending.length){ wrap.style.display = "none"; chipRow.innerHTML=""; return; }
   wrap.style.display = "block";
+  var lastMk = "";
   chipRow.innerHTML = pending.map(function(iso){
-    return '<button type="button" class="chip" data-iso="' + iso + '">' + dayLabel(iso) + '</button>';
+    var mk = iso.slice(0,7), head = "";
+    if(mk !== lastMk){
+      lastMk = mk;
+      var n = pending.filter(function(i){ return i.slice(0,7) === mk; }).length;
+      head = '<span class="pend-month">' + periodShort("m:" + mk) + ' &middot; ' + n + ' to fill</span>';
+    }
+    return head + '<button type="button" class="chip" data-iso="' + iso + '">' + dayLabel(iso) + '</button>';
   }).join("");
   Array.prototype.forEach.call(chipRow.querySelectorAll(".chip"), function(btn){
     btn.addEventListener("click", function(){ selectQuickAddDate(btn.getAttribute("data-iso")); });
@@ -1032,7 +1234,10 @@ function parseTypedDate(str){
   else if((m = s.match(/^(\d{1,2})[-\/.\s](\d{1,2})(?:[-\/.\s](\d{2,4}))?$/))){
     var y = m[3] ? +m[3] : t.getFullYear(); if(y < 100) y += 2000;
     d = new Date(y, +m[2] - 1, +m[1]);
-    if(!m[3] && d > t) d = new Date(y - 1, +m[2] - 1, +m[1]);   // "25/12" in January means last year
+    if(!m[3]){                                                    // no year: pick the nearest one
+      var alt = d > t ? new Date(y - 1, +m[2] - 1, +m[1]) : new Date(y + 1, +m[2] - 1, +m[1]);
+      if(Math.abs(alt - t) < Math.abs(d - t)) d = alt;
+    }
     if(d.getDate() !== +m[1]) return null;                        // 31/02 etc.
   }
   return d && !isNaN(d) ? isoLocal(d) : null;
@@ -1115,8 +1320,8 @@ function updateQaDateNote(){
   } else el.textContent = lead;
 }
 function initQuickAddDefault(){
-  var pending = pendingDays();
-  var defaultDate = pending.length ? pending[0] : isoLocal(prevBusinessDay(todayLocal()));
+  var pending = pendingDays(), prev = isoLocal(prevBusinessDay(todayLocal()));
+  var defaultDate = !state.entries[prev] ? prev : (pending.length ? pending[pending.length-1] : prev);
   selectQuickAddDate(defaultDate);
 }
 function setQaType(type){
@@ -1146,14 +1351,15 @@ document.getElementById("qaSaveBtn").addEventListener("click", function(){
     document.getElementById("qaDateErr").textContent = "Type a date like 11/11/2026, 11/11 or 'yesterday'.";
     document.getElementById("qaDateErr").classList.add("show"); return;
   }
-  document.getElementById("qaDateErr").textContent = "Pick Monday–Saturday, not in the future.";
+  document.getElementById("qaDateErr").textContent = "Pick a working day (Monday–Saturday).";
   var dateVal = document.getElementById("qaDate").value;
   var today = todayLocal();
   var dateErr = document.getElementById("qaDateErr");
 
   if(!dateVal){ dateErr.classList.add("show"); return; }
   var d = parseISO(dateVal);
-  if(d > today || !isLoggable(d)){ dateErr.classList.add("show"); return; }
+  if(!isLoggable(d)){ dateErr.textContent = "Pick a working day (Monday–Saturday)."; dateErr.classList.add("show"); return; }
+  if(d > today && qaType === "worked"){ dateErr.textContent = "That day hasn't happened yet — you can only book leave ahead."; dateErr.classList.add("show"); return; }
 
   var units = null;
   var hours = null;
@@ -1839,7 +2045,7 @@ document.getElementById("historyBody").addEventListener("click", function(e){
 /* ================= Month picker (Home) ================= */
 document.getElementById("homeMonthSel").addEventListener("change", function(e){
   currentPeriod = e.target.value;
-  renderStats(); renderCatchup(); renderTrend(); renderHistory();
+  renderStats(); renderCatchup(); renderTrend(); renderHistory(); renderPending();
 });
 
 /* ================= Copy summary ================= */
@@ -1912,9 +2118,9 @@ if(window.claude && typeof window.claude.use === "function"){
 }
 
 /* ================= Game: hour-by-hour tracking ================= */
-var DAY_START = 8, DAY_END = 17;          // default hour chips: 8am … 5pm starts
+var DAY_START = 8, DAY_END = 18;          // default hour chips: 8am … 5pm starts
 var RANKS = [[1,"Rookie Dialler"],[3,"Phone Jockey"],[5,"Call Wrangler"],[8,"Quote Machine"],[12,"Zero Hero"],[16,"Sales Wizard"],[20,"Legend of the Line"],[30,"Grand Gasbag"]];
-var BIG_CALLS = {zerohero:1, quote:1, elec:1, gas:1};
+var BIG_CALLS = {zerohero:1, zhgas:1, quote:1, elec:1, gas:1, dual:1};
 var gameHour = new Date().getHours();
 var gameCombo = {n:0, last:0};
 var gameTapCount = 0;
@@ -2121,10 +2327,14 @@ var PHRASES = {
   tap: {
     short:    ["Quick one! 0.2 in the bank.", "Short call. Blink and you missed it.", "You call that a call? Do another one."],
     medium:   ["Solid call — 0.9 on the board.", "Nice! We don't piss fart.", "Phones won't dial themselves. Keep 'em coming.", "Ripper."],
+    cs_short: ["Quick CS call. 0.2 in the bank 🎧", "Customer sorted. Next!", "Short and sweet."],
+    cs_long:  ["CS call done — 1 WU 🎧", "Customer service legend.", "Quiet time? Smart. Keep 'em coming."],
     long:     ["Long call! 1.1 WU — you love a yarn.", "Marathon call. Bloody legend.", "4 minutes plus. Q's going to hear about this one."],
     zerohero: ["ZERO HERO! 2 WU of pure battery power 🔋", "I owe you a coffee ☕", "That sale smelled AMAZING.", "Keep going this direction and we go crazy in Vietnam! 🇻🇳"],
     quote:    ["Quote signed! Plus 1.", "Nice! We don't piss fart.", "Rack 'em up!"],
     elec:     ["Electricity locked in ⚡", "Power move. Literally.", "Lights on, WU up."],
+    zhgas:    ["ZeroHero + gas! 3 WU and thirty bucks 🔋🔥", "The big one! We go crazy in Vietnam! 🇻🇳"],
+    dual:     ["Dual fuel! Two for one 🔥⚡", "Elec AND gas. Bloody legend."],
     gas:      ["Gas signed up. I relate. 🔥", "Gas! My specialty. I can't hold it in any longer…", "Another fuel in the tank."]
   },
   hourTier: [
@@ -2178,8 +2388,8 @@ function buildCallGrid(){
   var g = document.getElementById("callGrid");
   g.innerHTML = RATES.map(function(r){
     return '<button type="button" class="call-btn' + (BIG_CALLS[r.id] ? ' big' : '') + '" data-call="' + r.id + '">' +
-      '<span class="cb-em">' + r.emoji + '</span><span class="cb-l">' + r.label + '<small>' + r.sub + '</small></span><span class="cb-v">+' + r.value + '</span></button>';
-  }).join("");
+      '<span class="cb-em">' + r.emoji + '</span><span class="cb-l">' + r.label + '<small>' + r.sub + '</small></span><span class="cb-v">+' + r.value + (payOf(r.id) ? '<i class="cb-pay">$' + payOf(r.id) + '</i>' : '') + '</span></button>';
+  }).join("") + '<button type="button" class="call-btn qsent-btn" data-qsent="1"><span class="cb-em">📨</span><span class="cb-l">Quote sent<small>add NMI / MIRN</small></span><span class="cb-v">+0<i class="cb-pay">$ when signed</i></span></button>';
 }
 function renderGame(){
   var today = gameToday(), now = new Date().getHours(), target = perHourTarget();
@@ -2251,6 +2461,7 @@ function renderGame(){
   document.getElementById("undoBtn").disabled = !hasTaps;
   document.getElementById("clearHourBtn").disabled = !hasTaps;
   document.getElementById("clearHourBtn").textContent = "🗑️ Clear " + hourLabel(gameHour);
+  renderMoneyGoal();
 }
 function gameFloat(btn, text, big){
   var card = document.getElementById("gameCard"), cr = card.getBoundingClientRect(), br = btn.getBoundingClientRect();
@@ -2391,6 +2602,7 @@ function gameClockTick(){
 }
 document.getElementById("callGrid").addEventListener("click", function(e){
   var b = e.target.closest(".call-btn"); if(!b) return;
+  if(b.hasAttribute("data-qsent")){ openQuote(); return; }
   b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
   gameTap(b.getAttribute("data-call"), b);
 });
@@ -2547,7 +2759,7 @@ function renderStatsPage(){
   document.getElementById("mixScope").textContent = statsMixScope === "all" ? "All time" : monthName(statsMonth, true);
   document.getElementById("callMix").innerHTML = totWU > 0 ? RATES.map(function(r){
     return '<div class="mix-row"><span class="mix-l">' + r.emoji + ' ' + r.label + ' <small>' + r.sub + '</small></span><span class="mix-bar"><i style="width:' + (mix[r.id]/maxN*100) + '%"></i></span><span class="mix-n">' + mix[r.id] + '</span><span class="mix-wu">' + mixWU[r.id] + ' WU</span></div>';
-  }).join("") + '<p class="hint" style="margin:8px 0 0">Sales and sign-ups made up <b>' + Math.round((mixWU.zerohero + mixWU.quote + mixWU.elec + mixWU.gas)/round1(totWU)*100) + '%</b> of your tracked WU.</p>' : '<p class="hint" style="margin:0">No calls tapped in this period yet.</p>';
+  }).join("") + '<p class="hint" style="margin:8px 0 0">Sales and sign-ups made up <b>' + Math.round((mixWU.zerohero + mixWU.zhgas + mixWU.quote + mixWU.elec + mixWU.gas + mixWU.dual)/round1(totWU)*100) + '%</b> of your tracked WU.</p>' : '<p class="hint" style="margin:0">No calls tapped in this period yet.</p>';
 
   // --- records + badges ---
   var bestDay = null, bestHour = null;
@@ -2580,8 +2792,8 @@ document.getElementById("mixSeg").addEventListener("click", function(e){
 document.getElementById("tabs").addEventListener("click", function(e){ var b = e.target.closest(".tab"); if(!b) return; showView(b.getAttribute("data-view")); });
 
 /* ================= CSV export / import (moving data to a new version) ================= */
-var CSV_COLS = ["record","date","hour","type","units","hours_worked","short_calls","calls_1_4min","calls_4min_plus","zerohero_sales","quotes","elec_signups","gas_signups","source","key","value"];
-var RATE_COL = {short:"short_calls", medium:"calls_1_4min", long:"calls_4min_plus", zerohero:"zerohero_sales", quote:"quotes", elec:"elec_signups", gas:"gas_signups"};
+var CSV_COLS = ["record","date","hour","type","units","hours_worked","short_calls","calls_1_4min","calls_4min_plus","cs_calls_under_1min","cs_calls_1min_plus","zerohero_sales","zerohero_gas_sales","dual_signups","quotes","elec_signups","gas_signups","source","key","value"];
+var RATE_COL = {short:"short_calls", medium:"calls_1_4min", long:"calls_4min_plus", cs_short:"cs_calls_under_1min", cs_long:"cs_calls_1min_plus", zerohero:"zerohero_sales", zhgas:"zerohero_gas_sales", dual:"dual_signups", quote:"quotes", elec:"elec_signups", gas:"gas_signups"};
 function csvCell(v){ v = (v === null || v === undefined) ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 function buildCSV(){
   var rows = [CSV_COLS];
@@ -2725,7 +2937,7 @@ function backupReminder(){
 }
 
 /* ================= Site shell: pages, home snapshot, guide ================= */
-var VIEWS = ["home","hour","stats"];
+var VIEWS = ["home","hour","sales","stats"];
 function fillDynamicText(){
   var set = function(cls, v){ Array.prototype.forEach.call(document.querySelectorAll(cls), function(el){ el.textContent = v; }); };
   set(".js-goal", state.goal); set(".js-perhour", round1(perHourTarget())); set(".js-std", standardHours()); set(".js-sat", state.saturdayHours);
@@ -2761,7 +2973,7 @@ function showView(v, scrollTo){
   VIEWS.forEach(function(id){ document.getElementById(id + "View").hidden = id !== v; });
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){ var on = b.getAttribute("data-view") === v; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
   fillDynamicText();
-  if(v === "stats") renderStatsPage(); else if(v === "hour") renderGame();
+  if(v === "stats") renderStatsPage(); else if(v === "hour") renderGame(); else if(v === "sales") renderSales();
   try{ history.replaceState(null, "", "#" + v); }catch(e){}
   if(scrollTo){
     setTimeout(function(){ var el = document.getElementById(scrollTo); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
@@ -2860,6 +3072,264 @@ function playVoice(id){
 }
 
 /* ================= Master render ================= */
+
+/* ================= Sales: $ goal, quotes, forecast (merged from the Sales Tracker) ================= */
+var PAY_DEFAULT = {short:0, medium:0, long:0, cs_short:3, cs_long:3, zerohero:20, zhgas:30, quote:6, elec:10, gas:10, dual:20};
+var PHONE_IDS = ["elec","gas","dual","zerohero","zhgas"];
+function salesCfg(){
+  if(!state.sales) state.sales = {goal:250, salesGoal:30, minsPhone:19, minsQuote:5, minsCs:4, pay:{}};
+  if(!state.sales.minsV){ if(state.sales.minsPhone === 15) state.sales.minsPhone = 19; if(state.sales.minsCs === 6) state.sales.minsCs = 4; state.sales.minsV = 2; }
+  state.sales.pay = Object.assign({short:0, medium:0, long:0, cs_short:3, cs_long:3, zerohero:20, zhgas:30, quote:6, elec:10, gas:10, dual:20}, state.sales.pay || {});
+  if(!Array.isArray(state.quotes)) state.quotes = [];
+  return state.sales;
+}
+function payOf(id){ return +salesCfg().pay[id] || 0; }
+function money(n){ n = Math.round(+n || 0); return (n < 0 ? "-$" : "$") + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function money2(n){ n = +n || 0; return Math.round(n) === +n.toFixed(2) ? money(n) : "$" + n.toFixed(2); }
+function dayMoney(iso){
+  var d = hourlyFor(iso), o = {earned:0, phoneSales:0, cs:0, quotesSigned:0, wu:hourlyDayWU(iso), activeHours:0};
+  Object.keys(d).forEach(function(h){
+    var c = d[h], any = false;
+    Object.keys(c).forEach(function(id){ var n = +c[id] || 0; if(n > 0) any = true; o.earned += n * payOf(id); });
+    PHONE_IDS.forEach(function(id){ o.phoneSales += +c[id] || 0; });
+    o.cs += (+c.cs_short || 0) + (+c.cs_long || 0);
+    o.quotesSigned += +c.quote || 0;
+    if(any) o.activeHours++;
+  });
+  return o;
+}
+function daysAgoIso(s){ return Math.round((todayLocal() - parseISO(s)) / 86400000); }
+function agoTxt(s){ var n = daysAgoIso(s); return n <= 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; }
+
+/* ---- $ goal card ---- */
+function setMoneyGoal(v){ salesCfg().goal = Math.max(0, Math.round(+v || 0)); saveState(); renderMoneyGoal(); if(currentView === "sales") renderSales(); }
+document.getElementById("gMinus").onclick = function(){ setMoneyGoal(salesCfg().goal - 10); };
+document.getElementById("gPlus").onclick = function(){ setMoneyGoal(salesCfg().goal + 10); };
+document.getElementById("gInput").addEventListener("change", function(){ setMoneyGoal(this.value); });
+var moneyWasDone = null;
+function renderMoneyGoal(){
+  var s = salesCfg(), goal = +s.goal || 0, t = dayMoney(gameToday()), left = Math.max(0, goal - t.earned);
+  var gi = document.getElementById("gInput"); if(document.activeElement !== gi) gi.value = goal;
+  var frac = goal > 0 ? Math.min(1, t.earned / goal) : 0, C = 2 * Math.PI * 84, done = goal > 0 && t.earned >= goal;
+  document.getElementById("gArc").setAttribute("stroke-dasharray", (C * frac).toFixed(1) + " " + C.toFixed(1));
+  document.getElementById("gArc").style.opacity = frac > 0 ? 1 : 0;
+  document.getElementById("gRing").classList.toggle("done", done);
+  document.getElementById("gLeft").textContent = done ? "+" + money(t.earned - goal) : money(left);
+  document.getElementById("gLeftL").textContent = done ? "over goal 🎉" : "to go today";
+  function ms(l, v, of){ var pct = of > 0 ? Math.min(100, v / of * 100) : 0; return '<div class="ms' + (of > 0 && v >= of ? " good" : "") + '"><span class="l">' + l + '</span><span class="v">' + v + (of ? ' <small>/ ' + of + '</small>' : "") + '</span>' + (of ? '<span class="bar"><i style="width:' + pct + '%"></i></span>' : "") + '</div>'; }
+  document.getElementById("gStats").innerHTML =
+    '<div class="ms' + (done ? " good" : "") + '"><span class="l">Earned' + (t.cs ? " · 🎧 " + t.cs : "") + '</span><span class="v">' + money2(t.earned) + '</span><span class="bar"><i style="width:' + (frac * 100) + '%"></i></span></div>' +
+    ms("Phone sales", t.phoneSales, +s.salesGoal || 0) + ms("Work units", t.wu, +state.goal || 0);
+  var msg;
+  if(done) msg = "<b>Goal smashed.</b> Everything from here is bonus.";
+  else {
+    var f = salesForecast(), need = Math.ceil(left / Math.max(1, f.phAvg));
+    msg = "About <b>" + need + " more phone sign-up" + (need === 1 ? "" : "s") + "</b> at your average of " + money2(Math.round(f.phAvg * 100) / 100) + (payOf("cs_long") > 0 ? " (or " + Math.ceil(left / payOf("cs_long")) + " CS calls)" : "") + ".";
+    if(t.activeHours >= 1 && t.earned > 0){
+      var proj = t.earned / t.activeHours * standardHours();
+      msg += " At this pace you'll finish on <b>" + money(proj) + "</b>" + (proj >= goal ? " ✅" : " — " + money(goal - proj) + " short") + ".";
+    }
+    var hrsLeft = Math.max(0, round1(standardHours() - t.activeHours));
+    if(t.activeHours) msg += " ≈ " + hrsLeft + " hrs left.";
+  }
+  document.getElementById("gMsg").innerHTML = msg;
+  if(moneyWasDone === false && done){ toast("💰 " + money(goal) + " commission goal hit!"); gameConfetti(); }
+  moneyWasDone = done;
+}
+
+/* ---- quote popup ---- */
+var quotePanel = document.getElementById("quotePanel");
+function openQuote(){
+  ["qpNmi","qpMirn","qpRef"].forEach(function(id){ document.getElementById(id).value = ""; });
+  document.getElementById("qpErr").classList.remove("show");
+  quotePanel.classList.add("open"); setTimeout(function(){ document.getElementById("qpNmi").focus(); }, 50);
+}
+function closeQuote(){ quotePanel.classList.remove("open"); }
+document.getElementById("qpCancel").onclick = closeQuote;
+quotePanel.addEventListener("click", function(e){ if(e.target === quotePanel) closeQuote(); });
+["qpNmi","qpMirn"].forEach(function(id){ document.getElementById(id).addEventListener("input", function(){ this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); }); });
+quotePanel.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); document.getElementById("qpSave").click(); } if(e.key === "Escape") closeQuote(); });
+document.getElementById("qpSave").onclick = function(){
+  var nmi = document.getElementById("qpNmi").value.trim(), mirn = document.getElementById("qpMirn").value.trim(), err = "";
+  if(!nmi && !mirn) err = "Add an NMI or a MIRN (or both).";
+  else if(nmi && !/^[A-Z0-9]{10,11}$/.test(nmi)) err = "NMI should be 10–11 letters/numbers.";
+  else if(mirn && !/^\d{10,11}$/.test(mirn)) err = "MIRN should be 10–11 digits.";
+  var e2 = document.getElementById("qpErr");
+  if(err){ e2.textContent = err; e2.classList.add("show"); return; }
+  salesCfg();
+  var dup = state.quotes.some(function(q){ return q.status === "pending" && ((nmi && q.nmi === nmi) || (mirn && q.mirn === mirn)); });
+  state.quotes.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), d: gameToday(), nmi: nmi, mirn: mirn, ref: document.getElementById("qpRef").value.trim(), status: "pending"});
+  saveState(); closeQuote();
+  toast(dup ? "Quote saved — that NMI/MIRN already has one waiting" : "📨 Quote saved · mark it signed on the 💰 Sales page");
+  mascotSay(mPick(["Quote sent. Now chase it! 📨", "No WU till they sign… follow up! 👀", "Quote's a seed. Water it. 🍅"]));
+  if(currentView === "sales") renderSales();
+};
+
+/* ---- quotes list ---- */
+var qTab = "pending";
+document.getElementById("qTabs").addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; qTab = b.getAttribute("data-q"); renderQuotes(); });
+document.getElementById("qSearch").addEventListener("input", renderQuotes);
+function renderQuotes(){
+  salesCfg();
+  var term = document.getElementById("qSearch").value.trim().toUpperCase(), counts = {pending:0, signed:0, no:0};
+  state.quotes.forEach(function(q){ counts[q.status] = (counts[q.status] || 0) + 1; });
+  Array.prototype.forEach.call(document.querySelectorAll("#qTabs button"), function(b){
+    var k = b.getAttribute("data-q"); b.classList.toggle("active", k === qTab);
+    b.textContent = {pending:"Waiting", signed:"Signed", no:"Didn't sign"}[k] + (counts[k] ? " (" + counts[k] + ")" : "");
+  });
+  var rows = state.quotes.filter(function(q){
+    if(q.status !== qTab) return false;
+    return !term || ((q.nmi || "") + " " + (q.mirn || "") + " " + (q.ref || "")).toUpperCase().indexOf(term) >= 0;
+  }).sort(function(a, b){ return qTab === "pending" ? (a.d < b.d ? -1 : 1) : ((b.sd || b.d) < (a.sd || a.d) ? -1 : 1); });
+  var box = document.getElementById("qList");
+  if(!rows.length){ box.innerHTML = '<div class="empty-state">' + (term ? "No match." : qTab === "pending" ? "No quotes waiting. Tap 📨 Quote sent on Hour by hour when you send one." : "Nothing here yet.") + '</div>'; return; }
+  box.innerHTML = rows.map(function(q){
+    var old = q.status === "pending" && daysAgoIso(q.d) > 7;
+    var ids = (q.nmi ? '<span>⚡ <button type="button" data-copy="' + esc(q.nmi) + '" title="Copy NMI">' + esc(q.nmi) + '</button></span>' : "") +
+              (q.mirn ? '<span>🔥 <button type="button" data-copy="' + esc(q.mirn) + '" title="Copy MIRN">' + esc(q.mirn) + '</button></span>' : "") +
+              (!q.nmi && !q.mirn ? '<span class="hint">No NMI/MIRN</span>' : "");
+    var meta = "Sent " + dayLabel(q.d) + " (" + agoTxt(q.d) + ")" + (q.ref ? " · " + esc(q.ref) : "") + (q.status === "signed" ? " · signed " + dayLabel(q.sd) : "") + (old ? " · ⏰ follow up" : "");
+    var act = q.status === "pending"
+      ? '<button type="button" class="btn btn-yes" data-qs="' + q.id + '">✅ Signed up</button><button type="button" class="btn btn-outline" data-qn="' + q.id + '">✖ No</button>'
+      : '<span class="q-status ' + q.status + '">' + (q.status === "signed" ? "✅ Signed" : "✖ Didn't sign") + '</span><button type="button" class="btn btn-ghost" data-qu="' + q.id + '">↩ Undo</button>' + (q.status === "no" ? '<button type="button" class="btn btn-ghost" data-qd="' + q.id + '" title="Delete" aria-label="Delete">🗑️</button>' : "");
+    return '<div class="q-row' + (old ? " old" : "") + '"><div><div class="q-ids">' + ids + '</div><div class="q-meta">' + meta + '</div></div><div class="q-act">' + act + '</div></div>';
+  }).join("");
+}
+document.getElementById("qList").addEventListener("click", function(e){
+  var c = e.target.closest("[data-copy]");
+  if(c){ try{ navigator.clipboard.writeText(c.getAttribute("data-copy")).then(function(){ toast("Copied " + c.getAttribute("data-copy")); }, function(){ toast("Couldn't copy"); }); }catch(x){} return; }
+  var b = e.target.closest("[data-qs],[data-qn],[data-qu],[data-qd]"); if(!b) return;
+  var id = b.getAttribute("data-qs") || b.getAttribute("data-qn") || b.getAttribute("data-qu") || b.getAttribute("data-qd");
+  var q = state.quotes.filter(function(x){ return x.id === id; })[0]; if(!q) return;
+  if(b.hasAttribute("data-qs")){
+    // a signed quote = one "Quote signed" tap in the current hour (1 WU + quote commission)
+    gameHour = new Date().getHours();
+    q.status = "signed"; q.sd = gameToday(); q.h = pad(gameHour);
+    gameTap("quote", null);
+    renderSales();
+  } else if(b.hasAttribute("data-qn")){
+    q.status = "no"; saveState(); renderSales(); toast("Marked as didn't sign");
+  } else if(b.hasAttribute("data-qu")){
+    if(q.status === "signed" && q.sd && q.h){
+      var c2 = state.hourly && state.hourly[q.sd] && state.hourly[q.sd][q.h];
+      if(c2 && c2.quote > 0){ c2.quote--; if(!c2.quote) delete c2.quote; if(!Object.keys(c2).length) delete state.hourly[q.sd][q.h]; syncLoggedToday(q.sd); }
+    }
+    q.status = "pending"; delete q.sd; delete q.h; saveState(); renderSales(); renderGame(); toast("Moved back to Waiting");
+  } else if(b.hasAttribute("data-qd")){
+    state.quotes.splice(state.quotes.indexOf(q), 1); saveState(); renderSales(); toast("Deleted");
+  }
+});
+
+/* ---- forecast ---- */
+function salesForecast(){
+  var s = salesCfg(), isos = [];
+  for(var i = 0; i < 30; i++) isos.push(isoLocal(addDays(todayLocal(), -i)));
+  var cnt = hourlyCounts(isos), n = 0, dollars = 0, wu = 0;
+  PHONE_IDS.forEach(function(id){ var k = cnt[id] || 0, r = RATES.filter(function(x){ return x.id === id; })[0]; n += k; dollars += k * payOf(id); wu += k * (r ? r.value : 1); });
+  var phAvg = n ? dollars / n : (payOf("elec") + payOf("dual") + payOf("zerohero")) / 3, phWu = n ? wu / n : 1.5;
+  var signed = 0, no = 0, stale = 0, pending = 0, sent30 = 0, from = isos[isos.length - 1];
+  state.quotes.forEach(function(q){
+    if(q.d >= from) sent30++;
+    if(q.status === "signed") signed++; else if(q.status === "no") no++; else { pending++; if(daysAgoIso(q.d) > 14) stale++; }
+  });
+  var decided = signed + no + stale, conv = decided >= 5 ? signed / decided : null, convUse = conv != null ? conv : .3;
+  var phoneHr = phAvg * 60 / Math.max(1, +s.minsPhone), quoteHr = payOf("quote") * convUse * 60 / Math.max(1, +s.minsQuote), csHr = payOf("cs_long") * 60 / Math.max(1, +s.minsCs);
+  return {n:n, phAvg:phAvg, phWu:phWu, signed:signed, no:no, pending:pending, decided:decided, sent30:sent30, conv:conv, convUse:convUse,
+    phoneHr:phoneHr, quoteHr:quoteHr, csHr:csHr, phoneWuHr: phWu * 60 / Math.max(1, +s.minsPhone), quoteWuHr: convUse * 60 / Math.max(1, +s.minsQuote), csWuHr: 60 / Math.max(1, +s.minsCs),
+    be: payOf("quote") > 0 ? phoneHr * (+s.minsQuote) / 60 / payOf("quote") : null};
+}
+function renderSales(){
+  var s = salesCfg(), f = salesForecast(), t = dayMoney(gameToday()), left = Math.max(0, (+s.goal || 0) - t.earned);
+  renderQuotes();
+  var best = f.phoneHr >= f.quoteHr && f.phoneHr >= f.csHr ? "phone" : f.quoteHr >= f.csHr ? "quote" : "cs";
+  var v = best === "phone" ? "<b>📞 Phone sign-ups win.</b> About <b>" + money(f.phoneHr) + "/hr</b> vs " + money(f.quoteHr) + "/hr for quotes and " + money(f.csHr) + "/hr for CS calls. Close on the call where you can; quote only if they won't decide today."
+        : best === "quote" ? "<b>📨 Quotes are winning</b> at about <b>" + money(f.quoteHr) + "/hr</b> (phone " + money(f.phoneHr) + "/hr). Keep sending them and chase the ones waiting."
+        : "<b>🎧 CS calls pay best right now</b> at about <b>" + money(f.csHr) + "/hr</b> (phone " + money(f.phoneHr) + "/hr). Check your phone time setting — usually sales should win.";
+  if(f.be != null) v += "<br>" + (f.be > 1 ? "At these times quotes can't beat the phone, even if every one signs." : "Quotes only beat the phone if more than <b>" + Math.round(f.be * 100) + "%</b> sign up.") + " " + (f.conv == null ? "(Need 5+ quotes with a result to use your real rate — guessing 30%.)" : "You're at <b>" + Math.round(f.conv * 100) + "%</b> (" + f.signed + " of " + f.decided + ").");
+  v += "<br>Work units per hour: phone ≈ <b>" + round1(f.phoneWuHr) + "</b>, CS ≈ <b>" + round1(f.csWuHr) + "</b> (you need " + round1(perHourTarget()) + "/hr for " + state.goal + " a day). Quotes add no work units until the customer signs — then 1 WU each.";
+  v += "<br>Based on " + s.minsPhone + " min per phone sale (calls run 8–30 min), " + s.minsCs + " min per CS call (incl. missed calls) and " + s.minsQuote + " min per quote. Change these in Sales settings.";
+  if(left > 0) v += "<br>To hit " + money(s.goal) + " today: <b>" + Math.ceil(left / Math.max(1, f.phAvg)) + " more phone sign-ups</b>" + (payOf("cs_long") ? " or <b>" + Math.ceil(left / payOf("cs_long")) + " CS calls</b>" : "") + ".";
+  document.getElementById("fcVerdict").innerHTML = v;
+  var head = best === "phone" ? "📞 Stay on the phones" : best === "quote" ? "📨 Keep sending quotes" : "🎧 CS calls pay best right now";
+  document.getElementById("fcHead").innerHTML = esc(head) + (left > 0 ? '<small>' + Math.ceil(left / Math.max(1, f.phAvg)) + ' more phone sign-ups to hit ' + money(s.goal) + ' today</small>' : '<small>' + money(s.goal) + ' goal hit today 🎉</small>');
+  function card(win, h, val, sub){ return '<div class="vs' + (win ? " win" : "") + '">' + (win ? '<span class="crown">👑 Best</span>' : "") + '<span class="h">' + h + '</span><span class="v">' + val + '<small> /hr</small></span><span class="s">' + sub + '</span></div>'; }
+  document.getElementById("fcVs").innerHTML =
+    card(best === "phone", "📞 Phone sign-ups", money(f.phoneHr), "≈ " + round1(f.phoneWuHr) + " WU/hr") +
+    card(best === "quote", "📨 Quotes", money(f.quoteHr), "WU only once signed") +
+    card(best === "cs", "🎧 CS calls", money(f.csHr), "≈ " + round1(f.csWuHr) + " WU/hr");
+  // last 10 work days
+  var days = [], d = todayLocal();
+  while(days.length < 10){ if(d.getDay() >= 1 && d.getDay() <= 6) days.unshift(isoLocal(d)); d = addDays(d, -1); }
+  var vals = days.map(function(x){ return dayMoney(x).earned; }), mx = Math.max.apply(null, vals.concat([+s.goal || 0, 1]));
+  document.getElementById("sWeek").innerHTML = days.map(function(x, i){
+    var dd = parseISO(x), e = vals[i];
+    return '<div class="wk' + (x === gameToday() ? " today" : "") + '" title="' + dayLabel(x) + ': ' + money2(e) + '"><em>' + (e ? money(e) : "") + '</em><i class="' + (s.goal && e >= s.goal ? "hit" : "") + '" style="height:' + Math.max(3, e / mx * 70) + 'px"></i><span>' + ["Su","Mo","Tu","We","Th","Fr","Sa"][dd.getDay()] + " " + dd.getDate() + '</span></div>';
+  }).join("");
+  // settings
+  Array.prototype.forEach.call(document.querySelectorAll("[data-s]"), function(i){ if(document.activeElement !== i) i.value = s[i.getAttribute("data-s")]; });
+  var pe = document.getElementById("payEdit");
+  if(!pe.childElementCount) pe.innerHTML = RATES.map(function(r){ return '<span>' + r.emoji + ' ' + r.label + ' <span class="hint">(' + r.sub + ')</span></span><input type="number" min="0" step="0.5" data-pay="' + r.id + '" value="' + payOf(r.id) + '">'; }).join("");
+  if(aiCache && aiCache.date === gameToday() && !aiBusy) document.getElementById("aiOut").textContent = aiCache.text;
+}
+document.getElementById("salesView").addEventListener("input", function(e){
+  var t2 = e.target, s = salesCfg();
+  if(t2.hasAttribute("data-s")){ s[t2.getAttribute("data-s")] = Math.max(0, +t2.value || 0); }
+  else if(t2.hasAttribute("data-pay")){ s.pay[t2.getAttribute("data-pay")] = Math.max(0, +t2.value || 0); buildCallGrid(); }
+  else return;
+  saveState(); renderMoneyGoal(); renderSales();
+});
+document.getElementById("stImport").onclick = function(){
+  var o; try{ o = JSON.parse(document.getElementById("stPaste").value.trim()); }catch(e){ toast("That doesn't look like a Sales Tracker backup"); return; }
+  if(!o || !Array.isArray(o.quotes)){ toast("No quotes found in that backup"); return; }
+  salesCfg(); var have = {}, added = 0; state.quotes.forEach(function(q){ have[q.id] = 1; });
+  o.quotes.forEach(function(q){ if(q && q.id && !have[q.id] && /^\d{4}-\d{2}-\d{2}$/.test(q.d || "")){ state.quotes.push({id:q.id, d:q.d, nmi:q.nmi || "", mirn:q.mirn || "", ref:q.ref || "", status: q.status === "signed" || q.status === "no" ? q.status : "pending", sd:q.sd}); added++; } });
+  saveState(); document.getElementById("stPaste").value = ""; renderSales(); toast("Imported " + added + " quote" + (added === 1 ? "" : "s"));
+};
+
+/* ---- AI ---- */
+var capSampleP = (window.claude && typeof window.claude.use === "function") ? window.claude.use("sample").catch(function(){ return null; }) : Promise.resolve(null);
+capSampleP.then(function(sm){ if(sm){ document.getElementById("aiBtn").style.display = ""; document.getElementById("aiAskRow").style.display = ""; } });
+var aiBusy = false, aiCtl = null, aiCache = null;
+try{ aiCache = JSON.parse(localStorage.getItem("wuSalesAi") || "null"); }catch(e){}
+function aiData(){
+  var s = salesCfg(), f = salesForecast(), t = dayMoney(gameToday());
+  var last = []; for(var i = 9; i >= 0; i--){ var x = isoLocal(addDays(todayLocal(), -i)), m = dayMoney(x); if(m.earned || m.wu) last.push({date:x, earned:m.earned, phone_sales:m.phoneSales, cs_calls:m.cs, quotes_signed:m.quotesSigned, work_units:m.wu}); }
+  return {now: new Date().toTimeString().slice(0,5), work_window: "8:30am–6:30pm, usually 7.5 hours worked", hours_active_today: t.activeHours,
+    targets: {daily_commission:+s.goal, phone_sales_per_day:+s.salesGoal, work_units_per_day:+state.goal, work_units_per_hour:round1(perHourTarget())},
+    commission_per_tap: s.pay, work_units_per_tap: RATES.reduce(function(o, r){ o[r.id] = r.value; return o; }, {}),
+    rules: "Quotes pay and earn work units only when the customer signs. CS (customer service) calls are done when sales calls are quiet.",
+    today: {earned:t.earned, phone_sales:t.phoneSales, cs_calls:t.cs, quotes_signed:t.quotesSigned, work_units:t.wu},
+    last_30_days_phone_signups: f.n, avg_commission_per_phone_signup: Math.round(f.phAvg * 100) / 100,
+    quotes: {sent_last_30_days:f.sent30, signed:f.signed, did_not_sign:f.no, waiting:f.pending, conversion: f.conv == null ? "unknown (30% guess)" : Math.round(f.conv * 100) + "%"},
+    minutes: {phone_signup:+s.minsPhone, quote:+s.minsQuote, cs_call:+s.minsCs},
+    dollars_per_hour: {phone:Math.round(f.phoneHr), quotes:Math.round(f.quoteHr), cs_calls:Math.round(f.csHr)},
+    recent_days: last};
+}
+function runAI(question){
+  capSampleP.then(function(sample){
+    if(!sample) return;
+    if(aiCtl) aiCtl.abort();
+    aiCtl = new AbortController(); aiBusy = true;
+    var out = document.getElementById("aiOut"); out.textContent = "Thinking…"; document.getElementById("aiBtn").disabled = true;
+    var prompt = "You coach an Australian energy sales agent at GloBird Energy. They sign customers up over the phone (electricity, gas, dual fuel, ZeroHero for solar/battery owners), send quotes the customer may sign later, and do customer service calls when it's quiet. " +
+      "They must hit a daily work unit target and a phone sales target, and they set a daily commission goal. Their data as JSON:\n" + JSON.stringify(aiData()) + "\n\n" +
+      (question ? "Question: " + question + "\n\n" : "Task: Forecast today. Say whether to focus on phone sign-ups, quotes or CS calls for the rest of the day, and exactly how many of each they need to reach the commission goal and the work unit target.\n\n") +
+      "Rules: Use their numbers and do the maths. Under 120 words. Plain text only — no markdown, no asterisks, no # headings. Start with a one-line verdict, then 2–4 short '• ' bullets. If there's little data, say so in one line. Don't invent numbers.";
+    sample(prompt, {signal:aiCtl.signal, cache:false, onText:function(r){ out.textContent = r.text || "Thinking…"; }})
+      .then(function(r){ var txt = (r && r.text) || out.textContent; out.textContent = txt; if(!question){ aiCache = {date:gameToday(), text:txt}; try{ localStorage.setItem("wuSalesAi", JSON.stringify(aiCache)); }catch(e){} } })
+      .catch(function(err){
+        if(err && err.name === "AbortError") return;
+        var code = err && err.code;
+        if(code === "not_granted"){ document.getElementById("aiBtn").style.display = "none"; document.getElementById("aiAskRow").style.display = "none"; out.textContent = ""; }
+        else out.textContent = code === "rate_limited" ? "The AI is busy — try again in a minute." : ((err && err.text) || "Couldn't reach the AI. Try again.");
+      })
+      .then(function(){ aiBusy = false; aiCtl = null; document.getElementById("aiBtn").disabled = false; });
+  });
+}
+document.getElementById("aiBtn").onclick = function(){ runAI(""); };
+document.getElementById("aiAsk").onclick = function(){ var q = document.getElementById("aiQ").value.trim(); if(q) runAI(q); };
+document.getElementById("aiQ").addEventListener("keydown", function(e){ if(e.key === "Enter" && this.value.trim()) runAI(this.value.trim()); });
+
 function renderAll(){
   renderMonthSelect();
   renderStats();
