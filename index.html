@@ -900,8 +900,8 @@ var RATES = [
   {id:"short",   label:"Short call",     sub:"under 1 min",    value:0.2, emoji:"📞"},
   {id:"medium",  label:"Call",           sub:"1–4 min",        value:0.9, emoji:"📞"},
   {id:"long",    label:"Call",           sub:"over 4 min",     value:1.1, emoji:"📞"},
-  {id:"cs_short",label:"CS call",        sub:"under 1 min",    value:0.2, emoji:"🎧"},
-  {id:"cs_long", label:"CS call",        sub:"1 min +",        value:1,   emoji:"🎧"},
+  {id:"cs_short",label:"CS call",        sub:"under 1 min",    value:0.2, emoji:"🎧", hide:1},
+  {id:"cs_long", label:"CS call",        sub:"1 min +",        value:1,   emoji:"🎧", hide:1},
   {id:"zerohero",label:"ZeroHero sale",  sub:"signed up",      value:2,   emoji:"🔋"},
   {id:"zhgas",   label:"ZeroHero + gas", sub:"signed up",      value:3,   emoji:"🔋"},
   {id:"quote",   label:"Quote",          sub:"signed up",      value:1,   emoji:"📝"},
@@ -2386,7 +2386,7 @@ function gameHourRange(){
 }
 function buildCallGrid(){
   var g = document.getElementById("callGrid");
-  g.innerHTML = RATES.map(function(r){
+  g.innerHTML = RATES.filter(function(r){ return !r.hide; }).map(function(r){
     return '<button type="button" class="call-btn' + (BIG_CALLS[r.id] ? ' big' : '') + '" data-call="' + r.id + '">' +
       '<span class="cb-em">' + r.emoji + '</span><span class="cb-l">' + r.label + '<small>' + r.sub + '</small></span><span class="cb-v">+' + r.value + (payOf(r.id) ? '<i class="cb-pay">$' + payOf(r.id) + '</i>' : '') + '</span></button>';
   }).join("") + '<button type="button" class="call-btn qsent-btn" data-qsent="1"><span class="cb-em">📨</span><span class="cb-l">Quote sent<small>add NMI / MIRN</small></span><span class="cb-v">+0<i class="cb-pay">$ when signed</i></span></button>';
@@ -2950,7 +2950,7 @@ function rateCards(){
 function renderHome(){ /* home is the daily log; rendered by renderAll */ }
 function renderGuide(){
   var v = document.getElementById("guideView"); if(!v || v.hidden) return;
-  document.getElementById("guideRates").innerHTML = RATES.map(function(r){ return '<tr><td>' + r.emoji + ' ' + r.label + ' <span class="hint">(' + r.sub + ')</span></td><td><b>' + r.value + '</b></td></tr>'; }).join("");
+  document.getElementById("guideRates").innerHTML = RATES.filter(function(r){ return !r.hide; }).map(function(r){ return '<tr><td>' + r.emoji + ' ' + r.label + ' <span class="hint">(' + r.sub + ')</span></td><td><b>' + r.value + '</b></td></tr>'; }).join("");
   document.getElementById("guidePace").innerHTML = document.getElementById("hourlyCard").innerHTML;
   document.getElementById("guideRanks").innerHTML = RANKS.map(function(r){ return '<span>Lv ' + r[0] + ' · ' + r[1] + '</span>'; }).join("");
   document.getElementById("guideBadges").innerHTML = computeBadges().map(function(b){
